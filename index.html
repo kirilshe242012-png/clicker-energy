@@ -1,1 +1,195 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLICKER ENERGY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px 14px;
+ background:linear-gradient(145deg,#101329,#25245c);
+ color:white;font-family:Arial;text-align:center
+}
+h1{color:#61eaff;text-shadow:0 0 15px #24baff}
+.panel{
+ max-width:440px;margin:15px auto;padding:18px;
+ background:#292b50;border:1px solid #51558b;
+ border-radius:20px
+}
+.stats{display:flex;justify-content:space-around;gap:8px}
+.stat{font-size:19px;font-weight:bold}
+#energyBar{height:13px;background:#111;border-radius:20px;overflow:hidden;margin:14px 0}
+#energyFill{height:100%;width:100%;background:#36e6c0}
+#clicker{
+ width:190px;height:190px;border-radius:50%;
+ border:8px solid #7cecff;
+ background:radial-gradient(circle,#40dfff,#2255d5);
+ color:white;font-size:28px;font-weight:bold;
+ box-shadow:0 0 35px #26cfff;
+ margin:25px auto;cursor:pointer;
+ touch-action:manipulation
+}
+button{
+ background:#3b72ef;color:white;border:0;
+ padding:13px 16px;border-radius:12px;
+ font-size:15px;font-weight:bold;margin:5px;
+ cursor:pointer
+}
+.item{background:#1b2042;padding:13px;border-radius:13px;margin:10px 0}
+small{color:#c1cbff}
+</style>
+</head>
+<body>
+
+<h1>⚡ CLICKER ENERGY</h1>
+<p>Собирай монеты и покупай улучшения!</p>
+
+<div class="panel">
+ <div class="stats">
+  <div class="stat">💰 <span id="coins">0</span></div>
+  <div class="stat">⚡ <span id="energy">100</span>/<span id="maxEnergy">100</span></div>
+ </div>
+ <div id="energyBar"><div id="energyFill"></div></div>
+ <button id="clicker" onclick="clickGame()">CLICK!</button>
+ <p>За клик: <b id="power">1</b> 💰</p>
+</div>
+
+<div class="panel">
+ <h2>🚀 Улучшения</h2>
+ <div class="item">
+  <b>💪 Сильный клик</b><br>
+  <small>Добавляет +1 монету за клик</small><br>
+  <button onclick="upgrade()">Купить за <span id="upgradeCost">25</span> 💰</button>
+ </div>
+ <div class="item">
+  <b>⚡ Больше энергии</b><br>
+  <small>Добавляет 50 к максимальной энергии</small><br>
+  <button onclick="moreEnergy()">Купить за <span id="energyCost">50</span> 💰</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>🛒 Магазин кнопок</h2>
+ <div class="item">🔵 Синяя кнопка<br>
+  <button onclick="buySkin(0)">Выбрать бесплатно</button>
+ </div>
+ <div class="item">🟣 Фиолетовая кнопка<br>
+  <button onclick="buySkin(1)">Купить за 100 💰</button>
+ </div>
+ <div class="item">🟢 Зелёная кнопка<br>
+  <button onclick="buySkin(2)">Купить за 250 💰</button>
+ </div>
+ <div class="item">🔴 Красная кнопка<br>
+  <button onclick="buySkin(3)">Купить за 500 💰</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>🏆 Мой прогресс</h2>
+ <p>Всего заработано: <b id="total">0</b> 💰</p>
+ <button onclick="resetGame()">Сбросить игру</button>
+</div>
+
+<script>
+let coins=0,energy=100,maxEnergy=100;
+let power=1,upgradeCost=25,energyCost=50;
+let total=0;
+let skins=[true,false,false,false],skin=0;
+
+const colors=['#2255d5','#923be9','#159d65','#e23d50'];
+
+function update(){
+ document.getElementById('coins').textContent=Math.floor(coins);
+ document.getElementById('energy').textContent=energy;
+ document.getElementById('maxEnergy').textContent=maxEnergy;
+ document.getElementById('power').textContent=power;
+ document.getElementById('upgradeCost').textContent=upgradeCost;
+ document.getElementById('energyCost').textContent=energyCost;
+ document.getElementById('total').textContent=total;
+ document.getElementById('energyFill').style.width=(energy/maxEnergy*100)+'%';
+ document.getElementById('clicker').style.background=
+ 'radial-gradient(circle,white,'+colors[skin]+')';
+}
+
+function clickGame(){
+ if(energy<=0){
+  alert('Энергия закончилась! Подожди восстановления.');
+  return;
+ }
+ coins+=power;
+ total+=power;
+ energy--;
+ update();save();
+}
+
+function upgrade(){
+ if(coins<upgradeCost)return alert('Недостаточно монет!');
+ coins-=upgradeCost;
+ power++;
+ upgradeCost=Math.floor(upgradeCost*1.7);
+ update();save();
+}
+
+function moreEnergy(){
+ if(coins<energyCost)return alert('Недостаточно монет!');
+ coins-=energyCost;
+ maxEnergy+=50;
+ energy=maxEnergy;
+ energyCost=Math.floor(energyCost*1.8);
+ update();save();
+}
+
+function buySkin(n){
+ let prices=[0,100,250,500];
+ if(!skins[n]){
+  if(coins<prices[n])return alert('Недостаточно монет!');
+  coins-=prices[n];
+  skins[n]=true;
+ }
+ skin=n;
+ update();save();
+}
+
+function save(){
+ localStorage.setItem('clickerEnergySave',JSON.stringify({
+ coins,energy,maxEnergy,power,upgradeCost,
+ energyCost,total,skins,skin
+ }));
+}
+
+function load(){
+ try{
+  let s=JSON.parse(localStorage.getItem('clickerEnergySave'));
+  if(s){
+   coins=s.coins;energy=s.energy;maxEnergy=s.maxEnergy;
+   power=s.power;upgradeCost=s.upgradeCost;
+   energyCost=s.energyCost;total=s.total;
+   skins=s.skins;skin=s.skin;
+  }
+ }catch(e){}
+ update();
+}
+
+function resetGame(){
+ if(!confirm('Точно сбросить весь прогресс?'))return;
+ localStorage.removeItem('clickerEnergySave');
+ coins=0;energy=100;maxEnergy=100;
+ power=1;upgradeCost=25;energyCost=50;
+ total=0;skins=[true,false,false,false];skin=0;
+ update();save();
+}
+
+setInterval(()=>{
+ if(energy<maxEnergy){
+  energy=Math.min(maxEnergy,energy+1);
+  update();save();
+ }
+},1500);
+
+load();
+</script>
+</body>
+</html>
+
