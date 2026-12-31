@@ -3,437 +3,410 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d20">
-<title>CLICKER ENERGY 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLICKER ENERGY 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090d20;color:#fff;
- font-family:Arial,sans-serif;padding:16px;
- background-image:radial-gradient(ellipse at top,#20245a 0%,#090d20 65%);
- min-height:100vh
+ margin:0;padding:18px;color:white;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#28215e,#080b20 70%);
+ min-height:100vh;
 }
-header{text-align:center;padding:12px}
-h1{font-size:29px;color:#59eaff;text-shadow:0 0 20px #168dff;margin:5px}
-.sub{color:#9caedb;font-size:12px;letter-spacing:3px}
-.container{max-width:520px;margin:auto}
+.app{max-width:850px;margin:auto}
+header{text-align:center;padding:18px}
+h1{color:#61eaff;text-shadow:0 0 22px #168dff;font-size:32px}
+.sub{color:#9daed9;font-size:12px}
 .panel{
- background:linear-gradient(145deg,#1b2243,#111831);
- border:1px solid #344b80;border-radius:19px;
+ background:linear-gradient(145deg,#1c2448,#10152e);
+ border:1px solid #43548a;border-radius:18px;
  padding:16px;margin:13px 0;
- box-shadow:0 8px 25px #0005
+ box-shadow:0 8px 28px #0005;
 }
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{
- background:#101a36;border:1px solid #34466f;
- border-radius:12px;padding:12px;text-align:center
-}
-.stat strong{display:block;font-size:22px;color:#65eaff;margin-top:5px}
-.label{font-size:11px;color:#9aafd9}
-h2{font-size:19px;margin:5px 0 14px}
-h3{font-size:15px;margin:4px 0 7px}
-.bar{height:11px;background:#080e20;border-radius:20px;overflow:hidden;margin:10px 0}
-.fill{height:100%;width:0%;background:linear-gradient(90deg,#16d9e8,#8b65ff);transition:.2s}
-#clicker{
- display:block;width:190px;height:190px;margin:22px auto;
- border-radius:50%;border:7px solid #8ceeff;
- background:radial-gradient(circle at 35% 30%,#b6ffff,#2188ee 55%,#3026a4);
- color:white;font-size:28px;font-weight:900;
- box-shadow:0 0 22px #29dfff,0 0 60px #265bff66;
- cursor:pointer;touch-action:manipulation;
- transition:transform .08s
-}
-#clicker:active{transform:scale(.93)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#0d1733;padding:13px;border-radius:12px;text-align:center}
+.stat small{color:#aab8df}
+.stat strong{display:block;font-size:23px;color:#62eaff;margin-top:6px}
 button{
- border:1px solid #5574cb;border-radius:11px;
- background:linear-gradient(135deg,#2864d9,#7549dc);
- color:white;padding:11px 14px;font-weight:bold;
- cursor:pointer;margin:4px;font-size:13px
+ background:linear-gradient(135deg,#2768d9,#8045dc);
+ border:1px solid #7189ff;border-radius:11px;
+ color:white;padding:12px;font-weight:bold;cursor:pointer;margin:4px;
 }
-button:disabled{opacity:.4;cursor:not-allowed}
-button.secondary{background:#172444}
-button.green{background:linear-gradient(135deg,#087d72,#16b98b)}
-button.gold{background:linear-gradient(135deg,#98621a,#e9ae39);color:#17100a}
-button.red{background:#7e2947}
-button.full{width:100%;margin:5px 0}
-.item{
- background:#101a36;border:1px solid #30436d;
- padding:13px;border-radius:13px;margin:9px 0
+button:active{transform:scale(.96)}
+button:disabled{opacity:.4}
+.full{width:100%}
+.main{
+ display:block;width:205px;height:205px;margin:25px auto;
+ border-radius:50%;border:6px solid #a4faff;
+ background:radial-gradient(circle at 35% 25%,#baffff,#2688ed 55%,#3422a0);
+ font-size:55px;box-shadow:0 0 30px #35dfff,0 0 70px #654bff;
 }
-.item p{font-size:12px;color:#aab9df;margin:6px 0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
-.tabs button{padding:11px 3px;font-size:12px;margin:0}
-.tabs button.active{background:linear-gradient(135deg,#06a9c9,#654ce8);border-color:#8deeff}
+.main.bitcoin{background:radial-gradient(circle,#ffe6a0,#e79a19,#603300)}
+.main.diamond{background:radial-gradient(circle,#fff,#38d8ff,#272e9a)}
+.main.fire{background:radial-gradient(circle,#fff1a0,#ff4b22,#81132c)}
+.main.galaxy{background:radial-gradient(circle,#e6b5ff,#8538e6,#171040)}
+.main.neon{background:radial-gradient(circle,#caffdf,#10bd85,#07534d)}
+.main.golden{background:radial-gradient(circle,#fff8ba,#d8a51c,#745000)}
+.bar{height:10px;background:#080e20;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:linear-gradient(90deg,#20dfff,#a56bff);width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:5px}
+.tabs button{flex:1}
+.active{background:linear-gradient(135deg,#09b9d2,#804bff)}
 .page{display:none}
 .page.active{display:block}
-.notice{font-size:12px;color:#9fb5e9;text-align:center}
-.big{font-size:27px;font-weight:bold;color:#65eaff}
-input{
- width:100%;background:#0b142c;color:white;
- border:1px solid #536caa;border-radius:10px;
- padding:13px;font-size:15px;margin:7px 0
-}
-.reward{color:#ffd56b;font-weight:bold}
-.skin{font-size:32px}
-footer{text-align:center;color:#65769e;font-size:11px;padding:20px}
+.item{background:#0e1934;border:1px solid #35466f;border-radius:12px;padding:13px;margin:9px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:#9aaed9;font-size:12px}
+.gold{color:#ffd66d}
+input{width:100%;padding:13px;background:#080f28;color:white;border:1px solid #526a9f;border-radius:10px;margin:8px 0}
+.float{position:absolute;pointer-events:none;color:#fff;font-weight:bold;text-shadow:0 0 10px cyan;animation:fly .8s forwards}
+@keyframes fly{to{transform:translateY(-80px);opacity:0}}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="app">
 <header>
- <div class="sub">ULTIMATE CLICKING EXPERIENCE</div>
+ <div class="sub">ULTIMATE GAMING EXPERIENCE</div>
  <h1>⚡ CLICKER ENERGY</h1>
- <div class="sub">VERSION 2.0 • SUPER UPDATE</div>
+ <div class="sub">VERSION 3.0 • ULTIMATE EDITION</div>
 </header>
 
 <div class="panel">
  <div class="stats">
-  <div class="stat"><span class="label">💰 БАЛАНС</span><strong id="coins">0</strong></div>
-  <div class="stat"><span class="label">⚡ ЭНЕРГИЯ</span><strong id="energy">100</strong></div>
-  <div class="stat"><span class="label">🏆 УРОВЕНЬ</span><strong id="level">1</strong></div>
-  <div class="stat"><span class="label">👆 СИЛА КЛИКА</span><strong id="power">1</strong></div>
+  <div class="stat"><small>💰 МОНЕТЫ</small><strong id="coins">0</strong></div>
+  <div class="stat"><small>⚡ ЭНЕРГИЯ</small><strong id="energy">100</strong></div>
+  <div class="stat"><small>👆 КЛИКИ</small><strong id="clicks">0</strong></div>
+  <div class="stat"><small>🏆 УРОВЕНЬ</small><strong id="level">1</strong></div>
  </div>
- <div class="row" style="margin-top:15px">
-  <span class="label">ЭНЕРГЕТИЧЕСКИЙ ЗАПАС</span>
-  <span class="label" id="energyText">100/100</span>
+ <div style="text-align:center;margin-top:15px">
+  <div class="muted">ЭНЕРГИЯ</div>
+  <div class="bar"><div class="fill" id="energyBar"></div></div>
+  <button class="main" id="clickButton">⚡</button>
+  <div id="powerText">+1 монета за клик</div>
+  <div class="bar"><div class="fill" id="xpBar"></div></div>
+  <div class="muted" id="xpText">До нового уровня: 100 кликов</div>
+  <button onclick="superPower()">⚡ СУПЕРЭНЕРГИЯ</button>
+  <button onclick="secret()">🕵️ СЕКРЕТ</button>
  </div>
- <div class="bar"><div class="fill" id="energyBar"></div></div>
- <button id="clicker" onclick="clickGame()">CLICK!</button>
- <div class="notice">Нажимай и собирай энергию монет!</div>
- <div class="row" style="margin-top:14px">
-  <span>✨ Опыт</span><b id="xp">0 / 100</b>
- </div>
- <div class="bar"><div class="fill" id="xpBar"></div></div>
- <div class="notice" id="levelInfo">До следующего уровня: 100 опыта</div>
 </div>
 
-<div class="tabs">
- <button class="active" onclick="showPage('shop',this)">🛒 Магазин</button>
- <button onclick="showPage('energyPage',this)">⚡ Энергия</button>
- <button onclick="showPage('achievements',this)">🏆 Награды</button>
- <button onclick="showPage('daily',this)">🎁 Каждый день</button>
- <button onclick="showPage('promo',this)">🎟 Промокоды</button>
- <button onclick="showPage('profile',this)">👤 Профиль</button>
+<div class="panel">
+ <div class="tabs">
+  <button class="active" onclick="page('shop',this)">🛒 Магазин</button>
+  <button onclick="page('upgrades',this)">🚀 Улучшения</button>
+  <button onclick="page('achievements',this)">🏆 Достижения</button>
+  <button onclick="page('daily',this)">🎁 Награды</button>
+  <button onclick="page('promo',this)">🎟 Промокоды</button>
+  <button onclick="page('leaders',this)">🥇 Лидеры</button>
+  <button onclick="page('profile',this)">👤 Профиль</button>
+ </div>
 </div>
 
 <section class="page active" id="shop">
  <div class="panel">
   <h2>💎 МАГАЗИН КНОПОК</h2>
-  <p class="notice">Покупай новые дизайны и увеличивай силу клика!</p>
-  <div id="shopItems"></div>
- </div>
- <div class="panel">
-  <h2>🚀 УЛУЧШЕНИЕ КЛИКА</h2>
-  <div class="item">
-   <div class="row"><b>💪 Сильнее клик</b><b id="upgradeCost">25 💰</b></div>
-   <p>+1 монета за каждое нажатие</p>
-   <button class="full" onclick="upgrade()">УЛУЧШИТЬ СИЛУ</button>
-  </div>
+  <div id="skins"></div>
  </div>
 </section>
 
-<section class="page" id="energyPage">
+<section class="page" id="upgrades">
  <div class="panel">
-  <h2>⚡ SUPER ENERGY</h2>
-  <div class="item">
-   <h3>🔋 Увеличить запас</h3>
-   <p>Добавляет 100 к максимальной энергии.</p>
-   <button class="full" onclick="energyUpgrade()">Купить за <span id="energyCost">100</span> 💰</button>
-  </div>
-  <div class="item">
-   <h3>💠 Быстрое восстановление</h3>
-   <p>Увеличивает скорость восстановления энергии.</p>
-   <button class="full" onclick="regenUpgrade()">Купить за <span id="regenCost">150</span> 💰</button>
-  </div>
-  <div class="item">
-   <h3>🌟 Суперзаряд</h3>
-   <p>Мгновенно восстанавливает всю энергию.</p>
-   <button class="full green" onclick="recharge()">ЗАРЯДИТЬ ЗА <span id="chargeCost">50</span> 💰</button>
-  </div>
+  <h2>🚀 УЛУЧШЕНИЯ</h2>
+  <div id="upgradesList"></div>
  </div>
 </section>
 
 <section class="page" id="achievements">
  <div class="panel">
   <h2>🏆 ДОСТИЖЕНИЯ</h2>
-  <div id="achievementItems"></div>
- </div>
- <div class="panel">
-  <h2>🎖 УРОВНИ И ПРИЗЫ</h2>
-  <p class="notice">Получай опыт за клики и забирай монеты за новые уровни.</p>
-  <div id="levelItems"></div>
+  <div id="achievementsList"></div>
  </div>
 </section>
 
 <section class="page" id="daily">
  <div class="panel">
-  <h2>🎁 ЕЖЕДНЕВНАЯ НАГРАДА</h2>
-  <div class="big" id="dailyDay">ДЕНЬ 1</div>
-  <p class="notice">Возвращайся каждый день за новым подарком!</p>
-  <div class="item">
-   <div class="big reward" id="dailyPrize">+100 💰</div>
-   <p>Твой сегодняшний подарок</p>
-  </div>
-  <button class="full gold" id="dailyButton" onclick="claimDaily()">ЗАБРАТЬ НАГРАДУ</button>
-  <p class="notice" id="dailyStatus"></p>
+  <h2>🎁 ЕЖЕДНЕВНЫЕ ПОДАРКИ</h2>
+  <div id="dailyInfo">Твой подарок ждёт!</div>
+  <button class="full" onclick="daily()">ЗАБРАТЬ ПОДАРОК</button>
  </div>
 </section>
 
 <section class="page" id="promo">
  <div class="panel">
   <h2>🎟 ПРОМОКОДЫ</h2>
-  <p class="notice">Вводи секретные коды и забирай подарки!</p>
-  <input id="promoInput" placeholder="ВВЕДИ ПРОМОКОД" maxlength="30">
-  <button class="full" onclick="redeemPromo()">АКТИВИРОВАТЬ</button>
-  <p id="promoMessage" class="notice"></p>
-  <div class="item">
-   <b>🎁 Доступные коды</b>
-   <p>START2027 — 250 монет</p>
-   <p>ENERGY — 500 монет</p>
-   <p>POWER — 1000 монет</p>
-   <p>SUPER — 2000 монет</p>
+  <input id="promoInput" placeholder="ВВЕДИ ПРОМОКОД">
+  <button class="full" onclick="promo()">АКТИВИРОВАТЬ</button>
+  <div id="promoMessage"></div>
+  <div class="item muted">
+   ENERGY777 — 777 монет<br><br>
+   DIAMOND — 1000 монет<br><br>
+   POWERUP — 350 монет<br><br>
+   SECRET888 — 888 монет
   </div>
+ </div>
+</section>
+
+<section class="page" id="leaders">
+ <div class="panel">
+  <h2>🥇 ТАБЛИЦА ЛИДЕРОВ</h2>
+  <button onclick="changeName()">Изменить ник</button>
+  <div id="leaderList"></div>
+  <div class="muted">Локальный рейтинг этого браузера.</div>
  </div>
 </section>
 
 <section class="page" id="profile">
  <div class="panel">
-  <h2>👤 ТВОЙ ПРОФИЛЬ</h2>
-  <div class="item">💰 Всего заработано: <b id="total">0</b></div>
-  <div class="item">👆 Всего кликов: <b id="clicks">0</b></div>
-  <div class="item">🏆 Уровень: <b id="profileLevel">1</b></div>
-  <div class="item">⚡ Максимальная энергия: <b id="profileEnergy">100</b></div>
-  <button class="full secondary" onclick="save()">💾 СОХРАНИТЬ ПРОГРЕСС</button>
-  <button class="full red" onclick="resetGame()">СБРОСИТЬ ИГРУ</button>
-  <p class="notice">Прогресс сохраняется в этом браузере.</p>
+  <h2>👤 ПРОФИЛЬ</h2>
+  <div id="profileInfo"></div>
+  <button class="full" onclick="save()">💾 СОХРАНИТЬ</button>
+  <button class="full" onclick="exportSave()">📦 ЭКСПОРТ СОХРАНЕНИЯ</button>
+  <button class="full" onclick="importSave()">📥 ИМПОРТ СОХРАНЕНИЯ</button>
+  <button class="full" onclick="resetGame()">СБРОСИТЬ ИГРУ</button>
  </div>
 </section>
 
-<footer>CLICKER ENERGY 2.0 • YOUR ENERGY • YOUR GAME</footer>
+<div class="panel">
+ <div class="row">
+  <span>🔊 Звуки</span><input type="checkbox" id="sound" checked style="width:auto">
+  <span>🎵 Музыка</span><input type="checkbox" id="music" style="width:auto">
+ </div>
+ <div class="muted" style="margin-top:10px">CLICKER ENERGY 3.0 • Игровые монеты не являются настоящими деньгами.</div>
+</div>
 </div>
 
 <script>
+const $=id=>document.getElementById(id);
+const skins=[
+ {id:"classic",name:"Classic",icon:"⚡",price:0,cls:""},
+ {id:"bitcoin",name:"Bitcoin",icon:"₿",price:250,cls:"bitcoin"},
+ {id:"diamond",name:"Diamond",icon:"💎",price:500,cls:"diamond"},
+ {id:"fire",name:"Fire",icon:"🔥",price:800,cls:"fire"},
+ {id:"neon",name:"Neon",icon:"🟢",price:1200,cls:"neon"},
+ {id:"galaxy",name:"Galaxy",icon:"🌌",price:2000,cls:"galaxy"},
+ {id:"golden",name:"Golden",icon:"👑",price:3500,cls:"golden"}
+];
+const achievements=[
+ {name:"Первый клик",goal:1,type:"clicks",reward:50},
+ {name:"Новичок",goal:100,type:"clicks",reward:150},
+ {name:"Профи",goal:500,type:"clicks",reward:500},
+ {name:"Мастер кликов",goal:2000,type:"clicks",reward:1500},
+ {name:"Богач",goal:10000,type:"earned",reward:1000}
+];
 const defaults={
- coins:0,energy:100,maxEnergy:100,power:1,
- upgradeCost:25,energyCost:100,regenCost:150,
- chargeCost:50,regen:1,total:0,clicks:0,xp:0,
- level:1,skin:0,skins:[true,false,false,false,false,false],
- achievements:[],levelRewards:[],dailyDay:0,
- lastDaily:"",promos:[]
+ coins:0,energy:100,maxEnergy:100,clicks:0,earned:0,
+ power:1,auto:0,regen:1,level:1,owned:["classic"],
+ skin:"classic",claimed:[],used:[],lastDaily:0,
+ name:"Игрок",secretFound:false,superUntil:0,
+ upgrades:{power:0,auto:0,tank:0,regen:0}
 };
 let s={...defaults};
 try{
- const old=JSON.parse(localStorage.getItem("clickerEnergySave"));
- if(old){
-  s.coins=old.coins||0;
-  s.energy=old.energy??100;
-  s.maxEnergy=old.maxEnergy||100;
-  s.power=old.power||1;
-  s.upgradeCost=old.upgradeCost||25;
-  s.total=old.total||0;
-  s.clicks=old.clicks||0;
-  s.xp=old.xp||0;
-  s.level=old.level||1;
-  s.energyCost=old.energyCost||100;
-  if(Array.isArray(old.skins))s.skins=old.skins;
-  s.skin=old.skin||0;
- }
- const newer=JSON.parse(localStorage.getItem("clickerEnergy2"));
- if(newer)s={...s,...newer};
+ const old=JSON.parse(localStorage.getItem("clickerEnergyUltimate"));
+ if(old)s={...defaults,...old,upgrades:{...defaults.upgrades,...old.upgrades}};
 }catch(e){}
-
-const skins=[
- {name:"Classic Blue",icon:"🔵",price:0,multi:1,color:"#2188ee"},
- {name:"Purple Galaxy",icon:"🟣",price:100,multi:2,color:"#913bfa"},
- {name:"Toxic Green",icon:"🟢",price:500,multi:3,color:"#12b879"},
- {name:"Fire Red",icon:"🔴",price:1500,multi:5,color:"#ef3d54"},
- {name:"Golden Legend",icon:"🌟",price:5000,multi:10,color:"#e5a72e"},
- {name:"Cyber Diamond",icon:"💎",price:15000,multi:20,color:"#12dce9"}
-];
-const achievements=[
- {name:"Первый клик",desc:"Сделай 1 клик",goal:1,reward:50,type:"clicks"},
- {name:"Новичок",desc:"Сделай 100 кликов",goal:100,reward:150,type:"clicks"},
- {name:"Кликер PRO",desc:"Сделай 500 кликов",goal:500,reward:500,type:"clicks"},
- {name:"Мастер",desc:"Сделай 2000 кликов",goal:2000,reward:1500,type:"clicks"},
- {name:"Первое богатство",desc:"Заработай 1000 монет",goal:1000,reward:200,type:"total"},
- {name:"Миллионер кликов",desc:"Заработай 10000 монет",goal:10000,reward:1000,type:"total"}
-];
-const levelPrizes=[100,150,250,400,600,900,1300,1800,2500,3500];
+let audio=null,musicTimer=null;
+function fmt(n){return Math.floor(n).toLocaleString("ru-RU")}
 function save(){
- localStorage.setItem("clickerEnergy2",JSON.stringify(s));
+ localStorage.setItem("clickerEnergyUltimate",JSON.stringify(s));
+}
+function add(n){s.coins+=n;s.earned+=n}
+function sound(f=400){
+ if(!$("sound").checked)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.frequency.value=f;g.gain.value=.04;
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.13);
+ }catch(e){}
+}
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");btn.classList.add("active");
+ render();
+}
+function update(){
+ s.level=Math.floor(s.clicks/100)+1;
+ $("coins").textContent=fmt(s.coins);
+ $("energy").textContent=fmt(s.energy)+"/"+s.maxEnergy;
+ $("clicks").textContent=fmt(s.clicks);
+ $("level").textContent=s.level;
+ $("energyBar").style.width=s.energy/s.maxEnergy*100+"%";
+ $("xpBar").style.width=s.clicks%100+"%";
+ $("xpText").textContent="До нового уровня: "+(100-s.clicks%100)+" кликов";
+ $("powerText").textContent="+"+s.power*(Date.now()<s.superUntil?3:1)+" монет за клик";
+ const skin=skins.find(x=>x.id===s.skin)||skins[0];
+ $("clickButton").className="main "+skin.cls;
+ $("clickButton").textContent=skin.icon;
+ $("profileInfo").innerHTML=
+ "Ник: <b>"+safe(s.name)+"</b><br><br>"+
+ "Всего заработано: <b>"+fmt(s.earned)+"</b><br><br>"+
+ "Сила клика: <b>"+s.power+"</b><br><br>"+
+ "Автодобыча: <b>"+s.auto+"/сек</b>";
+ render();
+ save();
+}
+function safe(x){return String(x).replace(/[&<>"']/g,"")}
+$("clickButton").onclick=e=>{
+ if(s.energy<1){sound(120);return}
+ s.energy--;s.clicks++;
+ let gain=s.power*(Date.now()<s.superUntil?3:1);
+ add(gain);sound(350+Math.random()*350);
+ const r=$("clickButton").getBoundingClientRect();
+ const el=document.createElement("div");
+ el.className="float";el.textContent="+"+gain;
+ el.style.left=(e.clientX-r.left)+"px";
+ el.style.top=(e.clientY-r.top)+"px";
+ $("clickButton").parentElement.appendChild(el);
+ setTimeout(()=>el.remove(),850);
  update();
+};
+function superPower(){
+ if(s.energy<20)return alert("Нужно 20 энергии!");
+ if(Date.now()<s.superUntil)return alert("Суперсила уже активна!");
+ s.energy-=20;s.superUntil=Date.now()+15000;
+ sound(850);update();
 }
-function levelNeed(){return s.level*100}
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- btn.classList.add("active");
+function secret(){
+ if(s.secretFound)return alert("Секрет уже найден!");
+ if(s.clicks<50)return alert("Сделай 50 кликов, чтобы открыть секрет!");
+ s.secretFound=true;add(777);sound(950);update();
+ alert("🎉 СЕКРЕТ! Ты получил 777 монет!");
 }
-function clickGame(){
- if(s.energy<=0){alert("Энергия закончилась! Подожди восстановления.");return}
- let gain=s.power*skins[s.skin].multi;
- s.coins+=gain;s.total+=gain;s.clicks++;s.energy--;
- s.xp+=2;
- while(s.xp>=levelNeed()){
-  s.xp-=levelNeed();s.level++;
- }
- save();
+function renderSkins(){
+ $("skins").innerHTML=skins.map(k=>{
+ let own=s.owned.includes(k.id);
+ return `<div class="item">
+ <div class="row"><b>${k.icon} ${k.name}</b><b>${k.price?fmt(k.price)+" 💰":"Бесплатно"}</b></div>
+ <button class="full" data-skin="${k.id}">${s.skin===k.id?"✓ Выбрана":own?"Выбрать":"Купить"}</button></div>`;
+ }).join("");
+ document.querySelectorAll("[data-skin]").forEach(b=>b.onclick=()=>{
+  let k=skins.find(x=>x.id===b.dataset.skin);
+  if(!s.owned.includes(k.id)){
+   if(s.coins<k.price)return alert("Не хватает монет!");
+   s.coins-=k.price;s.owned.push(k.id);
+  }
+  s.skin=k.id;update();
+ });
 }
-function upgrade(){
- if(s.coins<s.upgradeCost)return alert("Недостаточно монет!");
- s.coins-=s.upgradeCost;s.power++;
- s.upgradeCost=Math.floor(s.upgradeCost*1.65);
- save();
+function renderUpgrades(){
+ const data=[
+  ["power","💪 Сила клика","+1 монета за клик",60],
+  ["auto","🤖 Автокликер","+1 монета в секунду",120],
+  ["tank","🔋 Большая батарея","+25 максимальной энергии",100],
+  ["regen","⚡ Зарядка","+1 энергия в секунду",90]
+ ];
+ $("upgradesList").innerHTML=data.map(([id,icon,name,base])=>{
+  let lvl=s.upgrades[id],cost=Math.floor(base*Math.pow(1.65,lvl));
+  return `<div class="item"><b>${icon} ${name}</b><div class="muted">Уровень ${lvl} · Цена ${fmt(cost)} монет</div><button class="full" data-up="${id}">УЛУЧШИТЬ</button></div>`;
+ }).join("");
+ document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{
+  let id=b.dataset.up,base=data.find(x=>x[0]===id)[3];
+  let cost=Math.floor(base*Math.pow(1.65,s.upgrades[id]));
+  if(s.coins<cost)return alert("Не хватает монет!");
+  s.coins-=cost;s.upgrades[id]++;
+  if(id==="power")s.power++;
+  if(id==="auto")s.auto++;
+  if(id==="tank"){s.maxEnergy+=25;s.energy+=25}
+  if(id==="regen")s.regen++;
+  update();
+ });
 }
-function energyUpgrade(){
- if(s.coins<s.energyCost)return alert("Недостаточно монет!");
- s.coins-=s.energyCost;s.maxEnergy+=100;
- s.energy=s.maxEnergy;s.energyCost=Math.floor(s.energyCost*1.7);
- save();
-}
-function regenUpgrade(){
- if(s.coins<s.regenCost)return alert("Недостаточно монет!");
- s.coins-=s.regenCost;s.regen++;
- s.regenCost=Math.floor(s.regenCost*1.8);
- save();
-}
-function recharge(){
- if(s.coins<s.chargeCost)return alert("Недостаточно монет!");
- if(s.energy>=s.maxEnergy)return alert("Энергия уже полная!");
- s.coins-=s.chargeCost;s.energy=s.maxEnergy;save();
-}
-function buySkin(i){
- let skin=skins[i];
- if(!s.skins[i]){
-  if(s.coins<skin.price)return alert("Недостаточно монет!");
-  s.coins-=skin.price;s.skins[i]=true;
- }
- s.skin=i;save();
-}
-function checkAchievements(){
- achievements.forEach((a,i)=>{
-  let value=s[a.type]||0;
-  if(value>=a.goal&&!s.achievements.includes(i)){
-   s.achievements.push(i);s.coins+=a.reward;
-   alert("🏆 Достижение: "+a.name+"! Награда: "+a.reward+" монет!");
+function renderAchievements(){
+ $("achievementsList").innerHTML=achievements.map((a,i)=>{
+  let value=s[a.type],done=s.claimed.includes(i),ready=value>=a.goal;
+  return `<div class="item"><div class="row"><b>🏆 ${a.name}</b><b class="gold">+${a.reward}</b></div>
+  <div class="muted">Прогресс: ${fmt(Math.min(value,a.goal))}/${a.goal}</div>
+  <button class="full" data-ach="${i}" ${done||!ready?"disabled":""}>${done?"Получено":ready?"ЗАБРАТЬ ПРИЗ":"Ещё немного"}</button></div>`;
+ }).join("");
+ document.querySelectorAll("[data-ach]").forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.ach,a=achievements[i];
+  if(!s.claimed.includes(i)&&s[a.type]>=a.goal){
+   s.claimed.push(i);add(a.reward);sound(800);update();
   }
  });
 }
-function checkLevelRewards(){
- for(let i=1;i<s.level;i++){
-  if(!s.levelRewards.includes(i)){
-   s.levelRewards.push(i);
-   let prize=levelPrizes[(i-1)%levelPrizes.length];
-   s.coins+=prize;
-   alert("🎉 Новый уровень "+(i+1)+"! Приз: "+prize+" монет!");
-  }
- }
+function renderLeaders(){
+ let list=[];
+ try{list=JSON.parse(localStorage.getItem("clickerLeaders")||"[]")}catch(e){}
+ let me=list.find(x=>x.name===s.name);
+ if(me)me.score=Math.max(me.score,s.clicks);
+ else list.push({name:s.name,score:s.clicks});
+ list.sort((a,b)=>b.score-a.score);list=list.slice(0,10);
+ localStorage.setItem("clickerLeaders",JSON.stringify(list));
+ $("leaderList").innerHTML=list.map((x,i)=>
+ `<div class="item">${["🥇","🥈","🥉"][i]||"#"+(i+1)} ${safe(x.name)} — <b>${fmt(x.score)}</b> кликов</div>`
+ ).join("");
 }
-function claimDaily(){
- let today=new Date().toLocaleDateString("en-CA");
- if(s.lastDaily===today)return;
- s.dailyDay=(s.dailyDay%7)+1;
- let prize=s.dailyDay*100;
- s.coins+=prize;s.lastDaily=today;
- document.getElementById("dailyStatus").textContent="Награда получена! +"+prize+" монет";
- save();
+function changeName(){
+ let n=prompt("Введи игровой ник",s.name);
+ if(n&&n.trim()){s.name=n.trim().slice(0,16);update()}
 }
-function redeemPromo(){
- let code=document.getElementById("promoInput").value.trim().toUpperCase();
- const codes={START2027:250,ENERGY:500,POWER:1000,SUPER:2000};
- let msg=document.getElementById("promoMessage");
- if(!codes[code]){msg.textContent="❌ Такого промокода нет.";return}
- if(s.promos.includes(code)){msg.textContent="❌ Этот код уже использован.";return}
- s.promos.push(code);s.coins+=codes[code];
- msg.textContent="🎉 Успешно! Получено "+codes[code]+" монет!";
- document.getElementById("promoInput").value="";
- save();
+function daily(){
+ let now=Date.now();
+ if(now-s.lastDaily<86400000)return alert("Подарок уже получен! Возвращайся завтра.");
+ let reward=200+(Math.floor(now/86400000)%7)*100;
+ s.lastDaily=now;add(reward);sound(800);update();
+ alert("🎁 Ты получил "+reward+" монет!");
+}
+function promo(){
+ let codes={ENERGY777:777,DIAMOND:1000,POWERUP:350,SECRET888:888,CLICK2026:500};
+ let code=$("promoInput").value.trim().toUpperCase();
+ if(!codes[code])return $("promoMessage").textContent="Такого кода нет.";
+ if(s.used.includes(code))return $("promoMessage").textContent="Код уже использован.";
+ s.used.push(code);add(codes[code]);
+ $("promoMessage").textContent="🎉 Получено "+codes[code]+" монет!";
+ $("promoInput").value="";update();
+}
+function exportSave(){
+ let data=btoa(unescape(encodeURIComponent(JSON.stringify(s))));
+ prompt("Скопируй код сохранения:",data);
+}
+function importSave(){
+ let data=prompt("Вставь код сохранения:");
+ if(!data)return;
+ try{
+  let obj=JSON.parse(decodeURIComponent(escape(atob(data))));
+  if(!obj||typeof obj.coins!=="number")throw Error();
+  s={...defaults,...obj,upgrades:{...defaults.upgrades,...obj.upgrades}};
+  update();alert("Сохранение загружено!");
+ }catch(e){alert("Неверный код сохранения!")}
 }
 function resetGame(){
- if(!confirm("Точно сбросить весь прогресс?"))return;
- localStorage.removeItem("clickerEnergy2");
- localStorage.removeItem("clickerEnergySave");
- s={...defaults,skins:[true,false,false,false,false,false],
- achievements:[],levelRewards:[],promos:[]};
- save();
+ if(!confirm("Удалить весь прогресс?"))return;
+ localStorage.removeItem("clickerEnergyUltimate");
+ s={...defaults,owned:["classic"],claimed:[],used:[],upgrades:{power:0,auto:0,tank:0,regen:0}};
+ update();
 }
-function renderShop(){
- document.getElementById("shopItems").innerHTML=skins.map((a,i)=>`
- <div class="item">
-  <div class="row">
-   <div><span class="skin">${a.icon}</span> <b>${a.name}</b></div>
-   <b style="color:#6ceaff">×${a.multi}</b>
-  </div>
-  <p>Множитель силы клика ×${a.multi}</p>
-  <button class="full ${s.skin===i?"green":""}" onclick="buySkin(${i})">
-   ${s.skin===i?"✓ ВЫБРАНА":s.skins[i]?"ВЫБРАТЬ": "КУПИТЬ • "+a.price+" 💰"}
-  </button>
- </div>`).join("");
+function render(){
+ renderSkins();renderUpgrades();renderAchievements();renderLeaders();
 }
-function renderAchievements(){
- document.getElementById("achievementItems").innerHTML=achievements.map((a,i)=>{
- let done=s.achievements.includes(i);
- return `<div class="item">
- <div class="row"><b>${done?"🏆":"🔒"} ${a.name}</b><b class="reward">${a.reward} 💰</b></div>
- <p>${a.desc}</p>
- <p>${done?"Выполнено!":"Прогресс: "+Math.min(s[a.type],a.goal)+" / "+a.goal}</p>
- </div>`;
- }).join("");
- document.getElementById("levelItems").innerHTML=Array.from({length:10},(_,i)=>{
- let n=i+1,done=s.levelRewards.includes(n);
- return `<div class="item row"><span>⭐ Уровень ${n+1}</span><b class="reward">${levelPrizes[i]} 💰</b><span>${done?"✓ Получено":n<s.level?"Готово":"🔒"}</span></div>`;
- }).join("");
-}
-function update(){
- checkAchievements();
- checkLevelRewards();
- document.getElementById("coins").textContent=Math.floor(s.coins);
- document.getElementById("energy").textContent=s.energy;
- document.getElementById("level").textContent=s.level;
- document.getElementById("power").textContent=s.power*skins[s.skin].multi;
- document.getElementById("energyText").textContent=s.energy+"/"+s.maxEnergy;
- document.getElementById("energyBar").style.width=(s.energy/s.maxEnergy*100)+"%";
- document.getElementById("xp").textContent=s.xp+" / "+levelNeed();
- document.getElementById("xpBar").style.width=(s.xp/levelNeed()*100)+"%";
- document.getElementById("levelInfo").textContent="До следующего уровня: "+(levelNeed()-s.xp)+" опыта";
- document.getElementById("upgradeCost").textContent=s.upgradeCost+" 💰";
- document.getElementById("energyCost").textContent=s.energyCost;
- document.getElementById("regenCost").textContent=s.regenCost;
- document.getElementById("chargeCost").textContent=s.chargeCost;
- document.getElementById("total").textContent=s.total;
- document.getElementById("clicks").textContent=s.clicks;
- document.getElementById("profileLevel").textContent=s.level;
- document.getElementById("profileEnergy").textContent=s.maxEnergy;
- document.getElementById("clicker").style.background=
- "radial-gradient(circle at 35% 30%,#fff,"+skins[s.skin].color+" 65%,#15135a)";
- document.getElementById("clicker").style.borderColor=skins[s.skin].color;
- renderShop();renderAchievements();
- let today=new Date().toLocaleDateString("en-CA");
- let claimed=s.lastDaily===today;
- let prize=((s.dailyDay%7)+1)*100;
- document.getElementById("dailyDay").textContent="ДЕНЬ "+((s.dailyDay%7)+1);
- document.getElementById("dailyPrize").textContent="+"+prize+" 💰";
- document.getElementById("dailyButton").disabled=claimed;
- document.getElementById("dailyButton").textContent=claimed?"НАГРАДА УЖЕ ПОЛУЧЕНА":"ЗАБРАТЬ НАГРАДУ";
- document.getElementById("dailyStatus").textContent=claimed?"Возвращайся завтра за новым подарком!":"Твой подарок уже ждёт!";
-}
-loadSafe();
-function loadSafe(){
- if(!Array.isArray(s.skins)||s.skins.length!==6)s.skins=[true,false,false,false,false,false];
- if(!s.skins[0])s.skins[0]=true;
- if(!s.skins[s.skin])s.skin=0;
- s.energy=Math.max(0,Math.min(s.energy,s.maxEnergy));
- save();
-}
+$("music").onchange=e=>{
+ if(e.target.checked){
+  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+  if(window.musicTimer)clearInterval(window.musicTimer);
+  let notes=[196,247,294,247,175,220,262,220],i=0;
+  window.musicTimer=setInterval(()=>{
+   if(!$("music").checked)return;
+   try{
+    let o=audio.createOscillator(),g=audio.createGain();
+    o.frequency.value=notes[i++%notes.length];g.gain.value=.012;
+    o.connect(g);g.connect(audio.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.3);
+    o.stop(audio.currentTime+.31);
+   }catch(e){}
+  },350);
+ }else if(window.musicTimer)clearInterval(window.musicTimer);
+};
 setInterval(()=>{
- if(s.energy<s.maxEnergy){
-  s.energy=Math.min(s.maxEnergy,s.energy+s.regen);
-  save();
- }
-},3000);
+ s.energy=Math.min(s.maxEnergy,s.energy+s.regen);
+ if(s.auto)add(s.auto);
+ if(Date.now()>s.superUntil)s.superUntil=0;
+ update();
+},1000);
+update();
 </script>
 </body>
 </html>
